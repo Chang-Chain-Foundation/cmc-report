@@ -1,0 +1,14 @@
+[package]
+name = "market_cap"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+actix-web = "4.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.28", features = ["full"] }
+ethers = { version = "2.0", default-features = false, features = ["rustls", "ws"] }
+dotenvy = "0.15"
+env_logger = "0.10"
+log = "0.4"

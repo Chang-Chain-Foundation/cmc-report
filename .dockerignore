@@ -1,0 +1,15 @@
+target/
+Cargo.lock
+.env
+.git/
+.gitignore
+README.md
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+docker-compose.yml
+Dockerfile

@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  market_cap:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: market_cap_api
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - RPC_URL=${RPC_URL}
+      - MAX_SUPPLY_WEI=${MAX_SUPPLY_WEI}
+      - EXCLUDED_ADDRESSES=${EXCLUDED_ADDRESSES}
+      - HOST=0.0.0.0
+      - PORT=8080
+      - RUST_LOG=info
+    restart: unless-stopped
+    networks:
+      - market_cap_network
+
+networks:
+  market_cap_network:
+    driver: bridge
